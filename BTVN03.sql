@@ -56,3 +56,39 @@ BEGIN
 END $$
 
 DELIMITER ;
+
+CALL calculate_patient_payment(
+    'BHYT',
+    1000000,
+    @final_amount,
+    @message
+);
+
+SELECT @final_amount, @message;
+
+CALL calculate_patient_payment(
+    'VIP',
+    1000000,
+    @final_amount,
+    @message
+);
+
+SELECT @final_amount, @message;
+
+CALL calculate_patient_payment(
+    'THUONG',
+    1000000,
+    @final_amount,
+    @message
+);
+
+SELECT @final_amount, @message;
+
+CALL calculate_patient_payment(
+    'VIP',
+    -500000,
+    @final_amount,
+    @message
+);
+
+SELECT @final_amount, @message;
